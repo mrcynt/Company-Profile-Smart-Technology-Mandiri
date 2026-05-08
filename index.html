@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Technology Mandiri | IT Solutions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#002345',
+                            light: '#0a3560',
+                            accent: '#38BDF8' // Cyan/Sky blue for tech accents
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            background-color: #000c18;
+            /* Latar belakang global bernuansa gradasi navy dan ungu futuristik */
+            background-image: radial-gradient(circle at top right, #240d47 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, #12082b 0%, #000c18 60%);
+            background-attachment: fixed;
+            color: #F8FAFC;
+        }
+        
+        /* 3D Canvas Background */
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none; /* Let clicks pass through to the HTML content */
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(0, 35, 69, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #001224;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #002345;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0a3560;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #38BDF8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Marquee Animation untuk Mitra Teknologi */
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            min-width: 100%;
+            animation: scroll-x 25s linear infinite;
+            padding-right: 4rem; /* Jarak antar putaran */
+        }
+        @keyframes scroll-x {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-brand">
+
+    <!-- 3D Background Canvas -->
+    <div id="webgl-container"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 pointer-events-auto">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-2xl px-6 py-3">
+            <a href="#" class="flex items-center gap-2 group">
+                <img src="https://lh3.googleusercontent.com/d/1yq9GISvDd95lBdd5xXhqTAdDe3Ak2bn9" alt="Smart Technology Mandiri Logo" class="h-10 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+            </a>
+            
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+                <a href="#home" class="hover:text-brand-accent transition-colors">Beranda</a>
+                <a href="#about" class="hover:text-brand-accent transition-colors">Filosofi</a>
+                <a href="#tentang-kami" class="hover:text-brand-accent transition-colors">Tentang Kami</a>
+                <a href="#services" class="hover:text-brand-accent transition-colors">Layanan</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors">Kontak</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center px-6 md:px-12 pt-24 pointer-events-none">
+        <!-- Pointer-events-none on section, auto on contents to allow mouse raycasting to canvas -->
+        <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 pointer-events-auto">
+            <div class="flex flex-col justify-center space-y-6 z-10" data-aos="fade-up">
+                <h1 class="text-5xl md:text-7xl font-heading font-bold leading-tight pointer-events-none">
+                    Menyusun Solusi, <br />
+                    <span class="text-gradient">Mengubah Tantangan.</span>
+                </h1>
+                
+                <p class="text-gray-400 text-lg max-w-lg font-light leading-relaxed pointer-events-none">
+                    Smart Technology Mandiri menghadirkan pengadaan dan solusi IT dengan presisi. Kami menyelesaikan kompleksitas bisnis Anda layaknya menyusun sebuah Rubik—cerdas, efisien, dan terstruktur.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#services" class="bg-brand-accent text-brand font-semibold px-8 py-3 rounded-full hover:bg-white transition-colors duration-300 flex items-center gap-2">
+                        Jelajahi Solusi <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="#about" class="glass text-white font-medium px-8 py-3 rounded-full hover:bg-brand-light transition-colors duration-300">
+                        Cara Kerja Kami
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block"></div>
+        </div>
+    </section>
+
+    <!-- About / Philosophy Section -->
+    <section id="about" class="relative min-h-screen flex items-center py-24 px-6 md:px-12 pointer-events-none">
+        <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center pointer-events-auto">
+            <div class="hidden md:block"></div>
+            
+            <div class="glass p-10 md:p-14 rounded-3xl z-10 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-accent/10 rounded-full blur-3xl"></div>
+                
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6">
+                    Filosofi <span class="text-brand-accent">Rubik</span> Kami
+                </h2>
+                <div class="space-y-6 text-gray-300 font-light leading-relaxed text-lg">
+                    <p>
+                        Bagi banyak orang, infrastruktur IT yang kompleks terlihat seperti Rubik yang teracak. Sulit dipahami, penuh risiko, dan memakan waktu.
+                    </p>
+                    <p>
+                        Di <strong>Smart Technology Mandiri</strong>, kami melihatnya sebagai teka-teki yang memiliki rumus pasti. Identitas kami melambangkan <em>kepintaran</em> dan <em>akurasi</em>. Kami memilah setiap masalah, merancang arsitektur yang tepat, dan menyusun kembali sistem Anda menjadi sebuah kesatuan yang sempurna.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang-kami" class="relative min-h-screen flex items-center py-24 px-6 md:px-12 z-10 pointer-events-none">
+        <div class="max-w-7xl mx-auto w-full pointer-events-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-brand-accent uppercase tracking-widest mb-2">Tentang Kami</h2>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold mb-6">Mitra Strategis Transformasi Digital Anda</h3>
+                <p class="text-gray-400 font-light text-lg">
+                    Kami hadir tidak hanya sebagai penyedia teknologi, tetapi sebagai arsitek di balik efisiensi dan inovasi bisnis Anda.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="glass p-8 md:p-10 rounded-3xl relative overflow-hidden group hover:border-brand-accent/50 transition-colors duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-accent/10 rounded-bl-full blur-2xl transition-all group-hover:bg-brand-accent/20"></div>
+                    <div class="w-14 h-14 bg-brand-accent/10 text-brand-accent rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="ph ph-eye"></i>
+                    </div>
+                    <h4 class="text-2xl font-heading font-bold mb-4">Visi Kami</h4>
+                    <p class="text-gray-300 font-light leading-relaxed">
+                        Menjadi perusahaan teknologi informasi terdepan di Indonesia yang memberikan solusi paling cerdas, inovatif, dan berdampak nyata bagi kemajuan ekosistem bisnis digital.
+                    </p>
+                </div>
+
+                <div class="glass p-8 md:p-10 rounded-3xl relative overflow-hidden group hover:border-brand-accent/50 transition-colors duration-300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-accent/10 rounded-bl-full blur-2xl transition-all group-hover:bg-brand-accent/20"></div>
+                    <div class="w-14 h-14 bg-brand-accent/10 text-brand-accent rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="ph ph-rocket-launch"></i>
+                    </div>
+                    <h4 class="text-2xl font-heading font-bold mb-4">Misi Kami</h4>
+                    <ul class="text-gray-300 font-light leading-relaxed space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-check-circle text-brand-accent mt-1 shrink-0 text-xl"></i>
+                            <span>Menyediakan produk dan layanan IT dengan standar kualitas tinggi yang andal.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-check-circle text-brand-accent mt-1 shrink-0 text-xl"></i>
+                            <span>Membangun infrastruktur yang aman, cepat, dan mudah disesuaikan dengan skala bisnis.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-check-circle text-brand-accent mt-1 shrink-0 text-xl"></i>
+                            <span>Memberikan pendampingan berkelanjutan untuk menjamin keberhasilan IT klien.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="relative py-24 px-6 md:px-12 bg-black/20 backdrop-blur-sm border-y border-white/5 z-10 pointer-events-auto">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-brand-accent uppercase tracking-widest mb-2">Keahlian Kami</h2>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold text-white">Solusi Teknologi Komprehensif</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 max-w-5xl mx-auto gap-8">
+                <div class="bg-white/5 p-8 rounded-2xl shadow-xl shadow-purple-900/10 hover:-translate-y-2 transition-transform duration-300 border border-white/10 group backdrop-blur-md">
+                    <div class="w-14 h-14 bg-brand-accent/10 text-brand-accent rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:bg-brand-accent group-hover:text-brand transition-colors">
+                        <i class="ph ph-hard-drives"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Pengadaan Perangkat IT</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Penyediaan perangkat keras (hardware) dan perangkat lunak (software) enterprise dari prinsipal terkemuka untuk menunjang operasional bisnis Anda.
+                    </p>
+                </div>
+
+                <div class="bg-white/5 p-8 rounded-2xl shadow-xl shadow-purple-900/10 hover:-translate-y-2 transition-transform duration-300 border border-white/10 group backdrop-blur-md">
+                    <div class="w-14 h-14 bg-brand-accent/10 text-brand-accent rounded-xl flex items-center justify-center text-3xl mb-6 group-hover:bg-brand-accent group-hover:text-brand transition-colors">
+                        <i class="ph ph-app-window"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-white">Pembuatan Website & Aplikasi</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Pengembangan website interaktif dan aplikasi (mobile/desktop) yang responsif, inovatif, dan dirancang khusus untuk mempercepat transformasi digital bisnis Anda.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mitra Teknologi / Tech Partners Section -->
+    <section id="partners" class="relative py-12 border-y border-white/5 bg-black/40 backdrop-blur-sm z-10 pointer-events-auto overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-8 text-center">
+            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest">Didukung Oleh Teknologi & Ekosistem Terdepan</h4>
+        </div>
+        
+        <div class="marquee-container w-full max-w-7xl mx-auto">
+            <!-- Group 1 -->
+            <div class="marquee-content gap-16 text-gray-400/60">
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-cloud-network text-4xl"></i> AWS Cloud</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-windows-logo text-4xl"></i> Microsoft</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-linux-logo text-4xl"></i> Linux</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-database text-4xl"></i> Oracle</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-hard-drives text-4xl"></i> Cisco Systems</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-router text-4xl"></i> MikroTik</div>
+            </div>
+            <!-- Group 2 (Duplicate for infinite seamless loop) -->
+            <div class="marquee-content gap-16 text-gray-400/60" aria-hidden="true">
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-cloud-network text-4xl"></i> AWS Cloud</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-windows-logo text-4xl"></i> Microsoft</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-linux-logo text-4xl"></i> Linux</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-database text-4xl"></i> Oracle</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-hard-drives text-4xl"></i> Cisco Systems</div>
+                <div class="flex items-center gap-3 text-2xl font-heading font-bold hover:text-white transition-colors cursor-default"><i class="ph ph-router text-4xl"></i> MikroTik</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative text-white py-24 px-6 md:px-12 overflow-hidden z-10 pointer-events-auto">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+        <div class="absolute top-1/2 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-brand-accent uppercase tracking-widest mb-2">Hubungi Kami</h2>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6">Siap Menyusun Masa Depan IT Anda?</h3>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 md:gap-12 items-start">
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <a href="https://maps.google.com/?q=kp+Jl.+Rancakendal,+Jelegong,+Kec.+Rancaekek,+Kabupaten+Bandung,+Jawa+Barat+40394" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-5 glass p-6 rounded-2xl hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-brand-accent transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-300"></div>
+                        <div class="w-12 h-12 shrink-0 bg-brand/50 border border-white/10 rounded-full flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-brand transition-colors duration-300">
+                            <i class="ph ph-map-pin text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-brand-accent uppercase tracking-wider font-semibold mb-1">Kunjungi Kami</div>
+                            <div class="font-medium text-gray-200 group-hover:text-white transition-colors leading-relaxed text-sm">
+                                kp Jl. Rancakendal, Jelegong, <br/>Kec. Rancaekek, Kabupaten Bandung, <br/>Jawa Barat 40394.
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=smarttechnologymandiri@smarttechmandiri.site" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-5 glass p-6 rounded-2xl hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-brand-accent transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-300"></div>
+                        <div class="w-12 h-12 shrink-0 bg-brand/50 border border-white/10 rounded-full flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-brand transition-colors duration-300">
+                            <i class="ph ph-envelope-simple text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-brand-accent uppercase tracking-wider font-semibold mb-1">Email Kami</div>
+                            <div class="font-medium text-gray-200 group-hover:text-white transition-colors text-sm break-all">
+                                smarttechnologymandiri<br class="hidden sm:block md:hidden lg:block xl:hidden"/>@smarttechmandiri.site
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/6285381170567" target="_blank" class="group flex items-start gap-5 glass p-6 rounded-2xl hover:border-brand-accent/50 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-brand-accent transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-300"></div>
+                        <div class="w-12 h-12 shrink-0 bg-brand/50 border border-white/10 rounded-full flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-brand transition-colors duration-300">
+                            <i class="ph ph-whatsapp-logo text-2xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-brand-accent uppercase tracking-wider font-semibold mb-1">Hubungi Langsung</div>
+                            <div class="font-medium text-gray-200 group-hover:text-white transition-colors text-lg">
+                                +62 853-8117-0567
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 glass p-8 md:p-12 rounded-3xl shadow-[0_0_40px_rgba(88,28,135,0.1)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-brand-accent/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <h4 class="text-3xl font-heading font-bold mb-8 text-white relative z-10">Kirim Pesan</h4>
+                    <form class="space-y-6 relative z-10" onsubmit="sendToWhatsApp(event);">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-3">
+                                <label class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Nama Lengkap</label>
+                                <input type="text" id="wa-nama" required class="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/50 transition-all placeholder:text-gray-600" placeholder="John Doe">
+                            </div>
+                            <div class="space-y-3">
+                                <label class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Perusahaan</label>
+                                <input type="text" id="wa-perusahaan" class="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/50 transition-all placeholder:text-gray-600" placeholder="PT. Teknologi Cerdas">
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Email Kerja</label>
+                            <input type="email" id="wa-email" required class="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/50 transition-all placeholder:text-gray-600" placeholder="john@perusahaan.com">
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Pesan / Kebutuhan IT</label>
+                            <textarea id="wa-pesan" required rows="5" class="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/50 transition-all placeholder:text-gray-600 resize-none" placeholder="Ceritakan bagaimana kami bisa membantu Anda..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-accent text-brand font-bold py-4 rounded-xl hover:bg-white hover:shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-all duration-300 mt-4 flex items-center justify-center gap-2 text-lg">
+                            Kirim Pesan Sekarang <i class="ph ph-paper-plane-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Footer -->
+    <footer class="relative bg-[#00060d]/80 backdrop-blur-lg border-t border-white/5 pt-20 pb-10 px-6 md:px-12 z-10 pointer-events-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            
+            <!-- Brand Info -->
+            <div class="space-y-6 lg:col-span-1">
+                <a href="#" class="flex items-center gap-2">
+                    <img src="https://lh3.googleusercontent.com/d/1yq9GISvDd95lBdd5xXhqTAdDe3Ak2bn9" alt="Smart Technology Mandiri Logo" class="h-10 w-auto object-contain">
+                </a>
+                <p class="text-sm text-gray-400 leading-relaxed font-light">
+                    Mitra strategis Anda dalam merancang, mengimplementasikan, dan mengelola solusi teknologi informasi (IT) yang efisien, inovatif, dan berkelas enterprise.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-accent hover:text-brand hover:border-brand-accent transition-all duration-300"><i class="ph ph-linkedin-logo text-xl"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-accent hover:text-brand hover:border-brand-accent transition-all duration-300"><i class="ph ph-instagram-logo text-xl"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-accent hover:text-brand hover:border-brand-accent transition-all duration-300"><i class="ph ph-facebook-logo text-xl"></i></a>
+                </div>
+            </div>
+
+            <!-- Tautan Cepat -->
+            <div>
+                <h4 class="text-white font-heading font-bold mb-6 uppercase tracking-wider text-sm">Perusahaan</h4>
+                <ul class="space-y-4 text-sm font-light text-gray-400">
+                    <li><a href="#home" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand-accent"></i> Beranda</a></li>
+                    <li><a href="#about" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand-accent"></i> Filosofi Rubik Kami</a></li>
+                    <li><a href="#tentang-kami" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand-accent"></i> Tentang Kami</a></li>
+                    <li><a href="#contact" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand-accent"></i> Hubungi Tim Ahli</a></li>
+                </ul>
+            </div>
+
+            <!-- Layanan IT -->
+            <div>
+                <h4 class="text-white font-heading font-bold mb-6 uppercase tracking-wider text-sm">Layanan IT</h4>
+                <ul class="space-y-4 text-sm font-light text-gray-400">
+                    <li><a href="#services" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-hard-drives text-brand-accent"></i> Pengadaan Perangkat IT</a></li>
+                    <li><a href="#services" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-app-window text-brand-accent"></i> Pembuatan Website</a></li>
+                    <li><a href="#services" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-devices text-brand-accent"></i> Pengembangan Aplikasi</a></li>
+                    <li><a href="#services" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-headset text-brand-accent"></i> Konsultasi Sistem IT</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal & Dukungan -->
+            <div>
+                <h4 class="text-white font-heading font-bold mb-6 uppercase tracking-wider text-sm">Legal & Dukungan</h4>
+                <ul class="space-y-4 text-sm font-light text-gray-400">
+                    <li><a href="#" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-shield-check text-brand-accent"></i> Kebijakan Privasi</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-file-text text-brand-accent"></i> Syarat & Ketentuan</a></li>
+                    <li><a href="#" class="hover:text-brand-accent transition-colors flex items-center gap-2"><i class="ph ph-question text-brand-accent"></i> FAQ & Bantuan</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Copyright Line -->
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-light">
+            <p>&copy; 2026 Smart Technology Mandiri. Seluruh hak cipta dilindungi undang-undang.</p>
+            <p class="mt-4 md:mt-0 flex items-center gap-1">Didesain dengan <i class="ph-fill ph-heart text-brand-accent"></i> untuk masa depan.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts for 3D and Animations -->
+    <!-- Three.js for 3D Rubik's Cube -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for Smooth Parallax Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // --- 1. SET UP THREE.JS SCENE ---
+        const container = document.getElementById('webgl-container');
+        // Let's enable pointer events on canvas ONLY when hovering, handled by CSS above (pointer-events-none on sections, auto on inner)
+        container.style.pointerEvents = "auto";
+        
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000c18, 0.03);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 15;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+        
+        const pointLight = new THREE.PointLight(0x38BDF8, 2, 50);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        const pointLight2 = new THREE.PointLight(0x002345, 3, 50);
+        pointLight2.position.set(-5, -5, -5);
+        scene.add(pointLight2);
+
+        const pointLight3 = new THREE.PointLight(0x8B5CF6, 2, 50);
+        pointLight3.position.set(-5, 5, -5);
+        scene.add(pointLight3);
+
+        // --- 2. CREATE THE "SMART" RUBIK'S CUBE ---
+        const parallaxGroup = new THREE.Group();
+        scene.add(parallaxGroup);
+
+        const rubikGroup = new THREE.Group();
+        parallaxGroup.add(rubikGroup);
+        
+        const cubies = [];
+        const size = 1;
+        const spacing = 1.05;
+        const offset = (3 * spacing) / 2 - (spacing / 2);
+
+        const baseCubeMaterial = new THREE.MeshStandardMaterial({
+            color: 0x001224,
+            metalness: 0.8,
+            roughness: 0.2,
+            transparent: true,
+            opacity: 0.95,
+            emissive: 0x000000
+        });
+
+        const edgeMaterial = new THREE.LineBasicMaterial({ 
+            color: 0x38BDF8, 
+            transparent: true, 
+            opacity: 0.6 
+        });
+
+        const geometry = new THREE.BoxGeometry(size, size, size);
+        const edgesGeometry = new THREE.EdgesGeometry(geometry);
+
+        for (let x = 0; x < 3; x++) {
+            for (let y = 0; x < 3 && y < 3; y++) {
+                for (let z = 0; x < 3 && y < 3 && z < 3; z++) {
+                    // CLONE material for each cube so they can glow independently on hover
+                    const cubeMaterial = baseCubeMaterial.clone();
+                    const mesh = new THREE.Mesh(geometry, cubeMaterial);
+                    
+                    const posX = (x * spacing) - offset;
+                    const posY = (y * spacing) - offset;
+                    const posZ = (z * spacing) - offset;
+                    
+                    mesh.position.set(posX, posY, posZ);
+
+                    const edges = new THREE.LineSegments(edgesGeometry, edgeMaterial);
+                    mesh.add(edges);
+
+                    rubikGroup.add(mesh);
+                    
+                    const explodeScale = 2.8; 
+                    cubies.push({
+                        mesh: mesh,
+                        origin: new THREE.Vector3(posX, posY, posZ),
+                        scatter: new THREE.Vector3(
+                            posX * explodeScale,
+                            posY * explodeScale,
+                            posZ * explodeScale
+                        ),
+                        rotScatter: new THREE.Euler(
+                            Math.random() * Math.PI,
+                            Math.random() * Math.PI,
+                            Math.random() * Math.PI
+                        )
+                    });
+                }
+            }
+        }
+
+        parallaxGroup.position.x = window.innerWidth > 768 ? 4 : 0;
+        parallaxGroup.position.y = window.innerWidth > 768 ? 0 : 3;
+
+        // --- 3. MOUSE INTERACTION & RAYCASTING (HOVER EFFECT) ---
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+        
+        // Raycaster Setup
+        const raycaster = new THREE.Raycaster();
+        const mouseVector = new THREE.Vector2(-100, -100);
+        let hoveredCubie = null;
+
+        document.addEventListener('mousemove', (event) => {
+            // Smooth Parallax tracking
+            mouseX = (event.clientX - windowHalfX) * 0.001;
+            mouseY = (event.clientY - windowHalfY) * 0.001;
+
+            // Normalized Device Coordinates for Raycaster
+            mouseVector.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseVector.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // --- 4. RENDER LOOP ---
+        const clock = new THREE.Clock();
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+
+            // Continuous slow organic rotation
+            rubikGroup.rotation.y += 0.0015;
+            rubikGroup.rotation.x += 0.001;
+
+            // Mouse parallax effect - extremely smooth dampening
+            targetX = mouseX * 0.5;
+            targetY = mouseY * 0.5;
+            parallaxGroup.rotation.y += 0.03 * (targetX - parallaxGroup.rotation.y);
+            parallaxGroup.rotation.x += 0.03 * (targetY - parallaxGroup.rotation.x);
+            parallaxGroup.position.y += Math.sin(elapsedTime) * 0.0015; // Floating
+
+            // Raycaster Hover Logic
+            raycaster.setFromCamera(mouseVector, camera);
+            // Check intersection with the individual meshes (cubies)
+            const intersects = raycaster.intersectObjects(rubikGroup.children, false);
+
+            if (intersects.length > 0) {
+                const object = intersects[0].object;
+                if (hoveredCubie !== object) {
+                    // Reset previous hover
+                    if (hoveredCubie) {
+                        gsap.to(hoveredCubie.material.emissive, {r: 0, g: 0, b: 0, duration: 0.3});
+                        gsap.to(hoveredCubie.scale, {x: 1, y: 1, z: 1, duration: 0.3, ease: "power2.out"});
+                    }
+                    hoveredCubie = object;
+                    // Apply new hover (Cyan Glow & Scale up)
+                    gsap.to(hoveredCubie.material.emissive, {r: 56/255, g: 189/255, b: 248/255, duration: 0.2});
+                    gsap.to(hoveredCubie.scale, {x: 1.15, y: 1.15, z: 1.15, duration: 0.4, ease: "back.out(2)"});
+                }
+            } else {
+                if (hoveredCubie) {
+                    // Reset if mouse leaves
+                    gsap.to(hoveredCubie.material.emissive, {r: 0, g: 0, b: 0, duration: 0.5});
+                    gsap.to(hoveredCubie.scale, {x: 1, y: 1, z: 1, duration: 0.5, ease: "power2.out"});
+                    hoveredCubie = null;
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // --- 5. GSAP SCROLL PARALLAX ANIMATIONS ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Explode Animation (Hero -> About) with Staggering
+        let tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top bottom",
+                end: "center center",
+                scrub: 1.5,
+            }
+        });
+
+        tl.to(parallaxGroup.position, {
+            x: window.innerWidth > 768 ? -4 : 0, 
+            y: window.innerWidth > 768 ? 0 : -3,
+            z: -1 // Slightly push back for depth
+        }, 0);
+
+        // Staggered explosion for an organic, wave-like breakdown
+        cubies.forEach((cubie, index) => {
+            let delayOffset = index * 0.015; // Jeda antar balok (Stagger)
+            tl.to(cubie.mesh.position, {
+                x: cubie.scatter.x,
+                y: cubie.scatter.y,
+                z: cubie.scatter.z,
+                ease: "power3.inOut" 
+            }, delayOffset);
+            
+            tl.to(cubie.mesh.rotation, {
+                x: cubie.rotScatter.x,
+                y: cubie.rotScatter.y,
+                z: cubie.rotScatter.z,
+                ease: "power2.inOut"
+            }, delayOffset);
+        });
+
+        // Reassemble Animation (About -> Services)
+        let tl2 = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#services",
+                start: "top bottom",
+                end: "top center",
+                scrub: 1.5,
+            }
+        });
+
+        tl2.to(parallaxGroup.position, {
+            x: window.innerWidth > 768 ? 3 : 0,
+            y: window.innerWidth > 768 ? 0 : 2,
+            z: 0
+        }, 0);
+
+        // Staggered reassembly (Menyatu kembali bagai puzzle)
+        cubies.forEach((cubie, index) => {
+            let delayOffset = index * 0.01;
+            tl2.to(cubie.mesh.position, {
+                x: cubie.origin.x,
+                y: cubie.origin.y,
+                z: cubie.origin.z,
+                ease: "back.out(1.5)"
+            }, delayOffset);
+            
+            tl2.to(cubie.mesh.rotation, {
+                x: 0, y: 0, z: 0,
+                ease: "power2.out"
+            }, delayOffset);
+        });
+
+        // Fade out slightly when deep into content
+        gsap.to(container, {
+            opacity: 0.1,
+            scrollTrigger: {
+                trigger: "#contact",
+                start: "top bottom", 
+                end: "center center",
+                scrub: true
+            }
+        });
+
+        // --- 6. RESIZE HANDLER ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            
+            if(window.scrollY < window.innerHeight) {
+                parallaxGroup.position.x = window.innerWidth > 768 ? 4 : 0;
+            }
+        });
+
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand/90', 'backdrop-blur-md', 'shadow-lg');
+                navbar.firstElementChild.classList.remove('glass');
+                navbar.firstElementChild.classList.add('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-brand/90', 'backdrop-blur-md', 'shadow-lg');
+                navbar.firstElementChild.classList.add('glass');
+                navbar.firstElementChild.classList.remove('bg-transparent');
+            }
+        });
+
+        // --- WhatsApp Form Handler ---
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            const nama = document.getElementById('wa-nama').value;
+            const perusahaan = document.getElementById('wa-perusahaan').value || '-';
+            const email = document.getElementById('wa-email').value;
+            const pesan = document.getElementById('wa-pesan').value;
+            
+            const textMessage = `Halo Smart Technology Mandiri,%0A%0ASaya ingin berdiskusi mengenai kebutuhan IT. Berikut adalah data saya:%0A%0A*Nama:* ${nama}%0A*Perusahaan:* ${perusahaan}%0A*Email:* ${email}%0A*Pesan / Kebutuhan:*%0A${pesan}%0A%0ATerima kasih.`;
+            
+            const phone = "6285381170567";
+            window.open(`https://wa.me/${phone}?text=${textMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
